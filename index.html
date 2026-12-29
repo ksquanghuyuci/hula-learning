@@ -69,6 +69,7 @@ button,input,textarea,select,.chip,.btns button,.pri,.play,#msg{border-radius:0!
 .grid span{background:#374151d9}
 button:active{background-color:#e5e7eb}.pri:active{background:#111827}
 :focus-visible{outline:2px solid #6b7280}
+select{-webkit-appearance:none;appearance:none;min-height:54px;font-size:17px;border:1px solid #d1d5db;padding:14px 40px 14px 12px;background:#f3f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23374151' stroke-width='2'%3E%3Cpath d='M1 1l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 14px center}
 </style>
 </head>
 <body>
@@ -136,7 +137,7 @@ async function load() {
   const [a, b] = await Promise.all([
     db.from('lessons').select('*').order('day', { ascending: false }),
     db.from('courses').select('name').order('name')]);
-  if (a.error || b.error) return say('Không tải được: ' + (a.error || b.error).message);
+  if (a.error || b.error) { say(''); clearTimeout(timer); $('msg').textContent = 'Không tải được: ' + (a.error || b.error).message; return; }
   rows = a.data; courses = b.data.map(c => c.name);
   draw();
 }
@@ -169,7 +170,7 @@ function draw() {
   const mine = rows.filter(r => !course || r.course === course);
   $('profile').innerHTML = `<div class="who">${av(course || 'H')}<div><b>${mine.length}</b>bài học</div><div><b>${mine.filter(r => r.done_by.includes(me)).length}</b>đã học</div><div><b>${course ? 1 : courses.length}</b>khoá</div></div><div class="btns"><button data-go>Thêm khoá / bài học</button></div>`;
   const picked = $('pick').value;
-  $('pick').innerHTML = '<option value="">Chọn khoá học</option>' + courses.map(n => `<option>${esc(n)}</option>`).join('');
+  $('pick').innerHTML = `<option value="">${courses.length ? 'Chọn khoá học' : 'Chưa có khoá, hãy tạo khoá ở ô phía trên'}</option>` + courses.map(n => `<option>${esc(n)}</option>`).join('');
   $('pick').value = picked;
   const q = $('q').value.toLowerCase();
   const show = rows.filter(r => tab === 'search' ? (r.title + r.notes + r.course).toLowerCase().includes(q) : !course || r.course === course);
@@ -243,7 +244,8 @@ const submit = (form, table, done) => $(form).onsubmit = async e => {
   e.preventDefault();
   const { error } = await db.from(table).insert(Object.fromEntries(new FormData(e.target)));
   if (error) return say('Chưa lưu được: ' + error.message);
-  e.target.reset(); say(done); load();
+  const made = e.target.elements.name.value;
+  e.target.reset(); say(done); await load(); $('pick').value = made;
 };
 submit('addCourse', 'courses', 'Đã tạo khoá học');
 let editing = null;
