@@ -8,8 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Hula Learning">
 <title>Hula Learning</title>
 <style>
-:root{--bg:#fff;--ink:#101418;--mute:#69737d;--line:#e2e6ea;--soft:#eff2f5;--acc:#2563eb;--ring:linear-gradient(45deg,#14b8a6,#2563eb);color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--ink:#f4f6f8;--mute:#9aa4ae;--line:#262b30;--soft:#161a1e;--acc:#60a5fa}}
+:root{--bg:#fff;--ink:#101418;--mute:#69737d;--line:#e2e6ea;--soft:#eff2f5;--acc:#2563eb;--ring:linear-gradient(45deg,#fbbf24,#f43f5e,#a855f7);color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -46,6 +45,30 @@ small{display:block;color:var(--mute)}
  nav button{text-align:left;font-size:22px;padding:10px}nav span{display:inline;font-size:16px;margin-left:12px}
  main{max-width:620px;padding-left:0}#app{padding-left:220px}#msg{bottom:16px}
 }
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+nav button{opacity:1;color:var(--ink)}nav button.on svg{stroke-width:2.8}nav span{display:none}
+header{display:flex;align-items:center;justify-content:space-between;font-size:24px;letter-spacing:-.5px;padding-left:8px;padding-right:8px}
+header i{width:42px}
+.stories{border-color:var(--line);scrollbar-width:none}
+.story .av{border:3px solid transparent;outline:0;background:linear-gradient(#e9edf1,#e9edf1) padding-box,var(--ring) border-box;color:var(--ink)}
+.top .av{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.media{aspect-ratio:4/3;background-color:#111}
+.acts button[data-done].on svg{fill:#16a34a;stroke:#fff}
+.right{margin-left:auto}.body .chip{background:var(--soft)}
+#profile{padding:8px 16px}.who{display:flex;align-items:center;gap:24px;text-align:center}
+.who .av{width:84px;height:84px;font-size:30px}.who b{display:block;font-size:18px}
+.btns{display:flex;gap:8px;margin-top:14px}.btns button{flex:1;background:var(--soft);border-radius:10px;font-weight:600}
+.grid button{aspect-ratio:4/5}
+@media(min-width:900px){nav span{display:inline}}
+:root{--acc:#374151;--ring:linear-gradient(#9ca3af,#4b5563)}
+button,input,textarea,select,.chip,.btns button,.pri,.play,#msg{border-radius:0!important}
+.pri{background:#374151}
+.play{background:#fffffff0;color:#374151;border:1px solid #d1d5db}
+.chip,.btns button{background:#f3f4f6;border:1px solid #d1d5db;color:#374151}
+.acts button[data-done].on svg{fill:#374151;stroke:#fff}
+.grid span{background:#374151d9}
+button:active{background-color:#e5e7eb}.pri:active{background:#111827}
+:focus-visible{outline:2px solid #6b7280}
 </style>
 </head>
 <body>
@@ -57,29 +80,32 @@ small{display:block;color:var(--mute)}
 </form>
 <div id="app" hidden>
 <nav>
-  <button data-tab="home">🏠<span>Trang chủ</span></button>
-  <button data-tab="search">🔍<span>Tìm kiếm</span></button>
-  <button data-tab="add">➕<span>Thêm mới</span></button>
-  <button data-tab="lib">📚<span>Khoá học</span></button>
+  <button data-tab="home" aria-label="Trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></button>
+  <button data-tab="search" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5"/></svg><span>Tìm kiếm</span></button>
+  <button data-tab="add" aria-label="Thêm mới"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Thêm mới</span></button>
+  <button data-tab="lib" aria-label="Khoá học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a3 3 0 100 6 3 3 0 000-6zM6 19c2-5 10-5 12 0"/></svg><span>Khoá học</span></button>
 </nav>
 <main>
-  <header id="head"></header>
+  <header><button id="plus" aria-label="Thêm mới"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><b id="head"></b><i></i></header>
+  <div id="profile" hidden></div>
   <div id="stories" class="stories"></div>
+  <div id="tools" class="pane" hidden><button class="chip" id="ren">✏️ Đổi tên khoá</button> <button class="chip" id="delCourse">🗑 Xoá khoá</button></div>
   <div class="pane" id="searchBox"><input id="q" type="search" placeholder="Tìm bài học hoặc ghi chú"></div>
   <div id="addBox" class="pane">
-    <h3>Thêm khoá học</h3>
+    <div id="newCourse"><h3>Thêm khoá học</h3>
     <form id="addCourse">
       <input name="name" placeholder="Tên khoá học mới" required>
       <button class="pri">Tạo khoá học</button>
-    </form>
-    <h3>Thêm bài học</h3>
+    </form></div>
+    <h3 id="formTitle">Thêm bài học</h3>
     <form id="add">
       <select name="course" id="pick" required></select>
       <input name="title" placeholder="Tên bài học" required>
       <input name="day" type="date" required>
       <input name="video" type="url" placeholder="Link YouTube hoặc Google Drive" required>
       <textarea name="notes" rows="4" placeholder="Ý chính cần nhớ, bài tập"></textarea>
-      <button class="pri">Đăng bài học</button>
+      <button class="pri" id="save">Đăng bài học</button>
+      <button type="button" id="cancel" hidden>Huỷ sửa</button>
     </form>
     <p><button id="out">Đăng xuất</button></p>
   </div>
@@ -122,8 +148,9 @@ const card = r => `
   <div class="media" ${thumb(r.video)}><button class="play" data-play aria-label="Phát video">▶</button></div>
   <div class="body">
     <div class="acts">
-      <button data-done>${r.done_by.includes(me) ? '✅ Đã học' : '⭕ Đánh dấu đã học'}</button>
-      <label class="chip">📎 Thêm tài liệu<input type="file" multiple hidden></label>
+      <button data-done class="${r.done_by.includes(me) ? 'on' : ''}" aria-label="Đã học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6"/></svg></button>
+      <label class="acts"><button type="button" data-attach aria-label="Thêm tài liệu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></button><input type="file" multiple hidden></label>
+      <button class="right" data-edit aria-label="Sửa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></button><button data-del aria-label="Xoá"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></button>
     </div>
     <b>${esc(r.title)}</b><p class="note">${esc(r.notes)}</p>
     <div class="acts">${r.files.map((f, i) => `<button class="chip" data-file="${i}">📄 ${esc(f.name)}</button>`).join('')}</div>
@@ -137,7 +164,11 @@ function draw() {
   $('searchBox').hidden = tab !== 'search';
   $('addBox').hidden = tab !== 'add';
   $('list').hidden = tab === 'add';
+  $('tools').hidden = !course || (tab !== 'home' && tab !== 'lib');
   $('stories').innerHTML = ['', ...courses].map(n => `<button class="story ${n === course ? 'on' : ''}" data-c="${esc(n)}">${av(n || '★')}${esc(n || 'Tất cả')}</button>`).join('');
+  $('profile').hidden = tab !== 'lib';
+  const mine = rows.filter(r => !course || r.course === course);
+  $('profile').innerHTML = `<div class="who">${av(course || 'H')}<div><b>${mine.length}</b>bài học</div><div><b>${mine.filter(r => r.done_by.includes(me)).length}</b>đã học</div><div><b>${course ? 1 : courses.length}</b>khoá</div></div><div class="btns"><button data-go>Thêm khoá / bài học</button></div>`;
   const picked = $('pick').value;
   $('pick').innerHTML = '<option value="">Chọn khoá học</option>' + courses.map(n => `<option>${esc(n)}</option>`).join('');
   $('pick').value = picked;
@@ -151,7 +182,7 @@ function draw() {
 
 document.querySelector('nav').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  tab = b.dataset.tab; draw(); scrollTo(0, 0);
+  stopEdit(); tab = b.dataset.tab; draw(); scrollTo(0, 0);
 };
 $('stories').onclick = e => {
   const b = e.target.closest('button'); if (b) { course = b.dataset.c; draw(); }
@@ -170,10 +201,24 @@ $('list').onclick = async e => {
     return document.querySelector(`article[data-id="${b.dataset.open}"]`).scrollIntoView({ block: 'center' });
   }
   const r = rowOf(b);
+  if ('attach' in b.dataset) return b.nextElementSibling.click();
   if ('play' in b.dataset) {
     const src = embed(r.video);
     if (!src) return window.open(r.video, '_blank', 'noopener');
     b.parentElement.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  } else if ('edit' in b.dataset) {
+    tab = 'add'; editing = r.id; draw();
+    for (const k of ['course', 'title', 'day', 'video', 'notes']) $('add').elements[k].value = r[k];
+    mode(); scrollTo(0, 0);
+  } else if ('del' in b.dataset) {
+    if (!confirm(`Xoá bài "${r.title}" và tài liệu đính kèm?`)) return;
+    const { error } = await db.from('lessons').delete().eq('id', r.id);
+    if (error) return say('Chưa xoá được: ' + error.message);
+    if (r.files.length) {
+      const res = await db.storage.from('docs').remove(r.files.map(f => f.path));
+      say(res.error ? 'Đã xoá bài, nhưng còn sót tài liệu trong Supabase' : 'Đã xoá bài học');
+    } else say('Đã xoá bài học');
+    load();
   } else if ('done' in b.dataset) {
     update(r, { done_by: r.done_by.includes(me) ? r.done_by.filter(x => x !== me) : [...r.done_by, me] });
   } else {
@@ -202,7 +247,47 @@ const submit = (form, table, done) => $(form).onsubmit = async e => {
   e.target.reset(); say(done); load();
 };
 submit('addCourse', 'courses', 'Đã tạo khoá học');
-submit('add', 'lessons', 'Đã đăng bài học');
+let editing = null;
+function mode() {
+  $('formTitle').textContent = editing ? 'Sửa bài học' : 'Thêm bài học';
+  $('save').textContent = editing ? 'Lưu thay đổi' : 'Đăng bài học';
+  $('cancel').hidden = !editing; $('newCourse').hidden = !!editing;
+}
+function stopEdit() {
+  if (!editing) return;
+  editing = null; $('add').reset(); mode();
+}
+$('cancel').onclick = () => { stopEdit(); tab = 'home'; draw(); };
+$('add').onsubmit = async e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(e.target)), t = db.from('lessons');
+  const { error } = await (editing ? t.update(v).eq('id', editing) : t.insert(v));
+  if (error) return say('Chưa lưu được: ' + error.message);
+  say(editing ? 'Đã lưu thay đổi' : 'Đã đăng bài học');
+  if (editing) { stopEdit(); tab = 'home'; }
+  e.target.reset(); load();
+};
+$('ren').onclick = async () => {
+  const old = course, name = prompt('Tên mới của khoá học', old)?.trim();
+  if (!name || name === old) return;
+  if (courses.includes(name)) return say('Tên này đã có');
+  let res = await db.from('courses').insert({ name });
+  if (!res.error) res = await db.from('lessons').update({ course: name }).eq('course', old);
+  if (!res.error) res = await db.from('courses').delete().eq('name', old);
+  if (res.error) say('Chưa đổi được: ' + res.error.message);
+  else { course = name; say('Đã đổi tên'); }
+  load();
+};
+$('delCourse').onclick = async () => {
+  if (rows.some(r => r.course === course)) return say('Khoá còn bài học. Hãy xoá hoặc chuyển các bài trước.');
+  if (!confirm(`Xoá khoá "${course}"?`)) return;
+  const { error } = await db.from('courses').delete().eq('name', course);
+  if (error) return say('Chưa xoá được: ' + error.message);
+  course = ''; say('Đã xoá khoá học'); load();
+};
+const goAdd = () => { stopEdit(); tab = 'add'; draw(); scrollTo(0, 0); };
+$('plus').onclick = goAdd;
+$('profile').onclick = e => { if (e.target.closest('[data-go]')) goAdd(); };
 $('q').oninput = draw;
 $('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
 $('login').onsubmit = async e => {
