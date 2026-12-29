@@ -8,294 +8,181 @@
 <meta name="apple-mobile-web-app-title" content="Hula Learning">
 <title>Hula Learning</title>
 <style>
-:root{--bg:#fff;--ink:#101418;--mute:#69737d;--line:#e2e6ea;--soft:#eff2f5;--acc:#2563eb;--ring:linear-gradient(45deg,#fbbf24,#f43f5e,#a855f7);color-scheme:light}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif}
-button,input,textarea,select{font:inherit;color:inherit}
-button{background:none;border:0;cursor:pointer;padding:8px}
-input,textarea,select{width:100%;background:var(--soft);border:0;border-radius:10px;padding:12px;margin:5px 0;font-size:16px}
-.pri{background:var(--acc);color:#fff;border-radius:10px;width:100%;padding:11px;font-weight:600;margin-top:8px}
-#login{max-width:340px;margin:18vh auto;padding:16px;text-align:center}
-main{max-width:500px;margin:auto;padding:0 0 calc(76px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 16px 10px;font-size:22px;font-weight:700;text-align:center}
-nav{position:fixed;z-index:3;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
-nav button{font-size:23px;line-height:1.2;opacity:.5}nav button.on{opacity:1}nav span{display:block;font-size:11px}
-.stories{display:flex;gap:14px;overflow-x:auto;padding:8px 16px 12px;border-bottom:1px solid var(--line)}
-.story{width:72px;flex:none;padding:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ring);color:#fff;font-weight:700;flex:none}
-.story .av{width:70px;height:70px;font-size:24px;border:3px solid var(--bg);outline:2px solid var(--acc);margin:2px auto 6px;width:66px;height:66px}
-.story.on{font-weight:700}
-article{border-bottom:1px solid var(--line);padding-bottom:12px}
-.top{display:flex;gap:10px;align-items:center;padding:10px 14px}
-small{display:block;color:var(--mute)}
-.media{aspect-ratio:16/9;background:var(--soft) center/cover;display:grid;place-items:center}
-.media iframe{width:100%;height:100%;border:0}
-.play{background:#000a;color:#fff;border-radius:50%;width:60px;height:60px;font-size:24px}
-.body{padding:4px 14px}.note{white-space:pre-wrap;margin:4px 0}
-.acts{display:flex;gap:6px;flex-wrap:wrap}
-.chip{background:var(--soft);border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-block}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.grid button{aspect-ratio:1;background:var(--soft) center/cover;padding:0;display:flex;align-items:flex-end}
-.grid span{background:#000a;color:#fff;font-size:11px;width:100%;padding:3px;max-height:38px;overflow:hidden}
-.pane{padding:6px 16px}
-#msg{position:fixed;bottom:80px;left:0;right:0;text-align:center;pointer-events:none}
-#msg:not(:empty){background:var(--soft);padding:8px}
-@media(min-width:900px){
- nav{top:0;right:auto;width:220px;flex-direction:column;justify-content:flex-start;gap:8px;border:0;border-right:1px solid var(--line);padding:24px 14px}
- nav button{text-align:left;font-size:22px;padding:10px}nav span{display:inline;font-size:16px;margin-left:12px}
- main{max-width:620px;padding-left:0}#app{padding-left:220px}#msg{bottom:16px}
-}
-svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-nav button{opacity:1;color:var(--ink)}nav button.on svg{stroke-width:2.8}nav span{display:none}
-header{display:flex;align-items:center;justify-content:space-between;font-size:24px;letter-spacing:-.5px;padding-left:8px;padding-right:8px}
-header i{width:42px}
-.stories{border-color:var(--line);scrollbar-width:none}
-.story .av{border:3px solid transparent;outline:0;background:linear-gradient(#e9edf1,#e9edf1) padding-box,var(--ring) border-box;color:var(--ink)}
-.top .av{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.media{aspect-ratio:4/3;background-color:#111}
-.acts button[data-done].on svg{fill:#16a34a;stroke:#fff}
-.right{margin-left:auto}.body .chip{background:var(--soft)}
-#profile{padding:8px 16px}.who{display:flex;align-items:center;gap:24px;text-align:center}
-.who .av{width:84px;height:84px;font-size:30px}.who b{display:block;font-size:18px}
-.btns{display:flex;gap:8px;margin-top:14px}.btns button{flex:1;background:var(--soft);border-radius:10px;font-weight:600}
-.grid button{aspect-ratio:4/5}
-@media(min-width:900px){nav span{display:inline}}
-:root{--acc:#374151;--ring:linear-gradient(#9ca3af,#4b5563)}
-button,input,textarea,select,.chip,.btns button,.pri,.play,#msg{border-radius:0!important}
-.pri{background:#374151}
-.play{background:#fffffff0;color:#374151;border:1px solid #d1d5db}
-.chip,.btns button{background:#f3f4f6;border:1px solid #d1d5db;color:#374151}
-.acts button[data-done].on svg{fill:#374151;stroke:#fff}
-.grid span{background:#374151d9}
-button:active{background-color:#e5e7eb}.pri:active{background:#111827}
-:focus-visible{outline:2px solid #6b7280}
-select{-webkit-appearance:none;appearance:none;min-height:54px;font-size:17px;border:1px solid #d1d5db;padding:14px 40px 14px 12px;background:#f3f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23374151' stroke-width='2'%3E%3Cpath d='M1 1l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 14px center}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+body{margin:0;background:#fafafa;color:#262626;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button,.btn{background:#efefef;border:1px solid #dbdbdb;padding:9px 14px;font-weight:600;cursor:pointer;display:inline-block;font-size:14px}
+button:active{background:#dbdbdb}
+input,select,textarea{width:100%;background:#fff;border:1px solid #dbdbdb;padding:12px;margin:5px 0}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #dbdbdb;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.logo{font-size:23px;font-weight:700;letter-spacing:-.8px;margin-right:auto}
+#q{order:3;margin:0;background:#efefef;border:0}
+main{max-width:1280px;margin:auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.bar h2{margin:0 auto 0 0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px 20px}
+.thumb{aspect-ratio:16/9;background:#e4e4e4 center/cover;display:grid;place-items:center;font-size:40px;font-weight:700;color:#8e8e8e}
+.card b{display:block;margin-top:8px;font-size:16px}small{display:block;color:#737373;font-size:13px}
+.watch{display:grid;gap:20px}
+iframe{width:100%;aspect-ratio:16/9;border:0;background:#000;display:block}
+.row{display:flex;gap:10px;margin-bottom:10px}.row .thumb{width:160px;flex:none;font-size:20px}.row.on{background:#efefef}
+.note{white-space:pre-wrap}
+.box{background:#fff;border:1px solid #dbdbdb;padding:12px;margin-top:12px}
+dialog{border:1px solid #dbdbdb;width:min(440px,94vw);padding:18px}dialog::backdrop{background:#0008}
+label{display:block;font-size:13px;color:#737373}
+#login{max-width:340px;margin:18vh auto;padding:16px;text-align:center}#login button{width:100%}
+#msg{position:fixed;bottom:16px;left:16px;right:16px;text-align:center;pointer-events:none;margin:0}
+#msg:not(:empty){background:#262626;color:#fff;padding:10px}
+@media(min-width:800px){#q{order:0;width:380px;margin-right:auto}.watch{grid-template-columns:minmax(0,1fr) 380px}}
 </style>
 </head>
 <body>
 <form id="login" hidden>
   <h1>Hula Learning</h1>
-  <input id="email" type="email" placeholder="Email" required>
-  <input id="pass" type="password" placeholder="Mật khẩu" required>
-  <button class="pri">Đăng nhập</button>
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Mật khẩu" required>
+  <button>Đăng nhập</button>
 </form>
 <div id="app" hidden>
-<nav>
-  <button data-tab="home" aria-label="Trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></button>
-  <button data-tab="search" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5"/></svg><span>Tìm kiếm</span></button>
-  <button data-tab="add" aria-label="Thêm mới"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Thêm mới</span></button>
-  <button data-tab="lib" aria-label="Khoá học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a3 3 0 100 6 3 3 0 000-6zM6 19c2-5 10-5 12 0"/></svg><span>Khoá học</span></button>
-</nav>
-<main>
-  <header><button id="plus" aria-label="Thêm mới"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><b id="head"></b><i></i></header>
-  <div id="profile" hidden></div>
-  <div id="stories" class="stories"></div>
-  <div id="tools" class="pane" hidden><button class="chip" id="ren">✏️ Đổi tên khoá</button> <button class="chip" id="delCourse">🗑 Xoá khoá</button></div>
-  <div class="pane" id="searchBox"><input id="q" type="search" placeholder="Tìm bài học hoặc ghi chú"></div>
-  <div id="addBox" class="pane">
-    <div id="newCourse"><h3>Thêm khoá học</h3>
-    <form id="addCourse">
-      <input name="name" placeholder="Tên khoá học mới" required>
-      <button class="pri">Tạo khoá học</button>
-    </form></div>
-    <h3 id="formTitle">Thêm bài học</h3>
-    <form id="add">
-      <select name="course" id="pick" required></select>
-      <input name="title" placeholder="Tên bài học" required>
-      <input name="day" type="date" required>
-      <input name="video" type="url" placeholder="Link YouTube hoặc Google Drive" required>
-      <textarea name="notes" rows="4" placeholder="Ý chính cần nhớ, bài tập"></textarea>
-      <button class="pri" id="save">Đăng bài học</button>
-      <button type="button" id="cancel" hidden>Huỷ sửa</button>
-    </form>
-    <p><button id="out">Đăng xuất</button></p>
-  </div>
-  <div id="list"></div>
-</main>
+  <header><a class="logo" href="#">Hula Learning</a><input id="q" type="search" placeholder="Tìm khoá học, bài học"><button id="newCourse">＋ Khoá học</button><button id="out">Đăng xuất</button></header>
+  <main id="view"></main>
 </div>
+<dialog id="dlg"><form id="form"></form></dialog>
 <p id="msg" role="status"></p>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const URL_ = 'https://hlcthsguqhuhnnjoapcp.supabase.co';
 const KEY = 'sb_publishable_a8ltLHnCH0mXDCMFZDmg5Q_GE-4_Jux';
-
 const db = supabase.createClient(URL_, KEY);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-let rows = [], courses = [], me, tab = 'home', course = '', timer;
-const say = t => { $('msg').textContent = t || ''; clearTimeout(timer); timer = setTimeout(() => $('msg').textContent = '', 4000); };
+const date = d => d ? new Date(d).toLocaleDateString('vi-VN') : 'chưa đặt';
+let lessons = [], courses = [], me, timer;
+const say = (t, keep) => { $('msg').textContent = t; clearTimeout(timer); if (!keep) timer = setTimeout(() => $('msg').textContent = '', 4000); };
+const fail = r => { if (r.error) say('Lỗi: ' + r.error.message, true); return !!r.error; };
 const yt = u => u.match(/(?:youtu\.be\/|v=|shorts\/|live\/|embed\/)([\w-]{11})/)?.[1];
-const embed = u => {
-  if (yt(u)) return `https://www.youtube.com/embed/${yt(u)}?autoplay=1&playsinline=1`;
+const player = u => {
   const d = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
-  return d ? `https://drive.google.com/file/d/${d[1]}/preview` : '';
+  const src = yt(u) ? `https://www.youtube.com/embed/${yt(u)}?playsinline=1&rel=0` : d && `https://drive.google.com/file/d/${d[1]}/preview`;
+  return src ? `<iframe src="${src}" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`
+    : `<a class="btn" href="${/^https?:/.test(u) ? esc(u) : '#'}" target="_blank" rel="noopener">Mở video</a>`;
 };
-const thumb = u => yt(u) ? `style="background-image:url(https://i.ytimg.com/vi/${yt(u)}/hqdefault.jpg)"` : '';
-const av = n => `<span class="av">${esc([...n][0].toUpperCase())}</span>`;
+const pic = (url, name) => url ? `<div class="thumb" style="background-image:url('${esc(url)}')"></div>` : `<div class="thumb">${esc([...name][0])}</div>`;
+const thumbOf = v => yt(v) && `https://i.ytimg.com/vi/${yt(v)}/hqdefault.jpg`;
+const inCourse = n => lessons.filter(l => l.course === n).sort((a, b) => a.day.localeCompare(b.day));
+const row = (l, on) => `<a class="row ${on ? 'on' : ''}" href="#l=${l.id}">${pic(thumbOf(l.video), l.title)}<div><b>${esc(l.title)}</b><small>${date(l.day)}${l.done_by.includes(me) ? ' · ✓ Đã học' : ''}</small></div></a>`;
 
 async function load() {
-  const [a, b] = await Promise.all([
-    db.from('lessons').select('*').order('day', { ascending: false }),
-    db.from('courses').select('name').order('name')]);
-  if (a.error || b.error) { say(''); clearTimeout(timer); $('msg').textContent = 'Không tải được: ' + (a.error || b.error).message; return; }
-  rows = a.data; courses = b.data.map(c => c.name);
+  const [a, b] = await Promise.all([db.from('lessons').select('*'), db.from('courses').select('*').order('name')]);
+  if (fail(a) || fail(b)) return;
+  lessons = a.data; courses = b.data;
+  const paths = courses.map(c => c.thumb).filter(Boolean);
+  if (paths.length) {
+    const { data } = await db.storage.from('docs').createSignedUrls(paths, 86400);
+    courses.forEach(c => c.url = data?.find(x => x.path === c.thumb)?.signedUrl);
+  }
   draw();
 }
 
-const card = r => `
-<article data-id="${r.id}">
-  <div class="top">${av(r.course)}<div><b>${esc(r.course)}</b><small>${new Date(r.day).toLocaleDateString('vi-VN')}</small></div></div>
-  <div class="media" ${thumb(r.video)}><button class="play" data-play aria-label="Phát video">▶</button></div>
-  <div class="body">
-    <div class="acts">
-      <button data-done class="${r.done_by.includes(me) ? 'on' : ''}" aria-label="Đã học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6"/></svg></button>
-      <label class="acts"><button type="button" data-attach aria-label="Thêm tài liệu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></button><input type="file" multiple hidden></label>
-      <button class="right" data-edit aria-label="Sửa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></button><button data-del aria-label="Xoá"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></button>
-    </div>
-    <b>${esc(r.title)}</b><p class="note">${esc(r.notes)}</p>
-    <div class="acts">${r.files.map((f, i) => `<button class="chip" data-file="${i}">📄 ${esc(f.name)}</button>`).join('')}</div>
-  </div>
-</article>`;
-
+const route = () => { const [k, v] = location.hash.slice(1).split('='); return [k, v && decodeURIComponent(v)]; };
 function draw() {
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  $('head').textContent = { home: 'Hula Learning', search: 'Tìm kiếm', add: 'Thêm mới', lib: course || 'Tất cả khoá học' }[tab];
-  $('stories').hidden = tab !== 'home' && tab !== 'lib';
-  $('searchBox').hidden = tab !== 'search';
-  $('addBox').hidden = tab !== 'add';
-  $('list').hidden = tab === 'add';
-  $('tools').hidden = !course || (tab !== 'home' && tab !== 'lib');
-  $('stories').innerHTML = ['', ...courses].map(n => `<button class="story ${n === course ? 'on' : ''}" data-c="${esc(n)}">${av(n || '★')}${esc(n || 'Tất cả')}</button>`).join('');
-  $('profile').hidden = tab !== 'lib';
-  const mine = rows.filter(r => !course || r.course === course);
-  $('profile').innerHTML = `<div class="who">${av(course || 'H')}<div><b>${mine.length}</b>bài học</div><div><b>${mine.filter(r => r.done_by.includes(me)).length}</b>đã học</div><div><b>${course ? 1 : courses.length}</b>khoá</div></div><div class="btns"><button data-go>Thêm khoá / bài học</button></div>`;
-  const picked = $('pick').value;
-  $('pick').innerHTML = `<option value="">${courses.length ? 'Chọn khoá học' : 'Chưa có khoá, hãy tạo khoá ở ô phía trên'}</option>` + courses.map(n => `<option>${esc(n)}</option>`).join('');
-  $('pick').value = picked;
-  const q = $('q').value.toLowerCase();
-  const show = rows.filter(r => tab === 'search' ? (r.title + r.notes + r.course).toLowerCase().includes(q) : !course || r.course === course);
-  $('list').className = tab === 'lib' ? 'grid' : '';
-  $('list').innerHTML = show.map(r => tab === 'lib'
-    ? `<button ${thumb(r.video)} data-open="${r.id}"><span>${r.done_by.includes(me) ? '✅ ' : ''}${esc(r.title)}</span></button>`
-    : card(r)).join('') || '<p class="pane">Chưa có bài học nào. Vào “Thêm mới” để tạo.</p>';
+  const [k, v] = route(), q = $('q').value.trim().toLowerCase();
+  const l = k === 'l' && lessons.find(x => x.id == v), c = k === 'c' && courses.find(x => x.name === v);
+  const card = c => `<a class="card" href="#c=${encodeURIComponent(c.name)}">${pic(c.url || inCourse(c.name).map(x => thumbOf(x.video)).find(Boolean), c.name)}<b>${esc(c.name)}</b><small>Bắt đầu: ${date(c.start_date)}</small><small>Kết thúc: ${date(c.end_date)}</small></a>`;
+  if (q) {
+    const hit = s => s.toLowerCase().includes(q);
+    $('view').innerHTML = `<div class="grid">${courses.filter(c => hit(c.name)).map(card).join('')}</div><br>${lessons.filter(x => hit(x.title + x.notes)).map(x => row(x)).join('')}`;
+  } else if (l) {
+    $('view').innerHTML = `<div class="watch"><div>${player(l.video)}<h2>${esc(l.title)}</h2>
+      <div class="bar"><a class="btn" href="#c=${encodeURIComponent(l.course)}">← ${esc(l.course)}</a><button data-a="done">${l.done_by.includes(me) ? '✓ Đã học' : 'Đánh dấu đã học'}</button><button data-a="edit">Sửa</button><button data-a="del">Xoá</button></div>
+      <div class="box"><small>${date(l.day)}</small><div class="note">${esc(l.notes)}</div></div>
+      <div class="box"><b>Tài liệu, bài tập</b>${l.files.map((f, i) => `<p><button data-a="file" data-i="${i}">${esc(f.name)}</button></p>`).join('')}<label>Tải lên<input type="file" id="up" multiple></label></div>
+      </div><div>${inCourse(l.course).map(x => row(x, x.id === l.id)).join('')}</div></div>`;
+  } else if (c) {
+    $('view').innerHTML = `<div class="bar"><h2>${esc(c.name)}</h2><button data-a="newLesson">＋ Bài học</button><button data-a="editCourse">Sửa khoá</button><button data-a="delCourse">Xoá khoá</button></div>
+      <p><a href="#">← Tất cả khoá học</a></p>${inCourse(c.name).map(x => row(x)).join('') || '<p>Khoá này chưa có bài học.</p>'}`;
+  } else {
+    $('view').innerHTML = `<div class="grid">${courses.map(card).join('') || '<p>Chưa có khoá học. Bấm “＋ Khoá học”.</p>'}</div>`;
+  }
 }
 
-document.querySelector('nav').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  stopEdit(); tab = b.dataset.tab; draw(); scrollTo(0, 0);
-};
-$('stories').onclick = e => {
-  const b = e.target.closest('button'); if (b) { course = b.dataset.c; draw(); }
-};
-const update = async (r, patch) => {
-  const { error } = await db.from('lessons').update(patch).eq('id', r.id);
-  if (error) return say('Chưa lưu được: ' + error.message);
-  Object.assign(r, patch); draw(); say('Đã lưu');
-};
-const rowOf = el => rows.find(r => r.id == el.closest('article')?.dataset.id);
+let onSave;
+function open_(title, html, save) {
+  onSave = save;
+  $('form').innerHTML = `<h3>${title}</h3>${html}<p><button>Lưu</button> <button type="button" onclick="dlg.close()">Huỷ</button></p>`;
+  $('dlg').showModal();
+}
+$('form').onsubmit = async e => { e.preventDefault(); if (await onSave(new FormData(e.target))) { $('dlg').close(); load(); } };
+const inp = (label, name, type, val, req) => `<label>${label}<input name="${name}" type="${type}" value="${esc(val)}" ${req ? 'required' : ''}></label>`;
 
-$('list').onclick = async e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.open) {
-    tab = 'home'; course = rows.find(r => r.id == b.dataset.open).course; draw();
-    return document.querySelector(`article[data-id="${b.dataset.open}"]`).scrollIntoView({ block: 'center' });
+function courseForm(c) {
+  open_(c ? 'Sửa khoá học' : 'Thêm khoá học', inp('Tên khoá học', 'name', 'text', c?.name, 1) + inp('Ngày bắt đầu', 'start_date', 'date', c?.start_date) + inp('Ngày kết thúc', 'end_date', 'date', c?.end_date) + '<label>Ảnh thumbnail (ngang 16:9)<input name="img" type="file" accept="image/*"></label>', async f => {
+    const v = { name: f.get('name').trim(), start_date: f.get('start_date') || null, end_date: f.get('end_date') || null };
+    const img = f.get('img');
+    if (img.size) {
+      v.thumb = `thumbs/${crypto.randomUUID()}`;
+      if (fail(await db.storage.from('docs').upload(v.thumb, img, { contentType: img.type }))) return;
+    }
+    if (fail(await (c ? db.from('courses').update(v).eq('name', c.name) : db.from('courses').insert(v)))) return;
+    if (c && c.name !== v.name) {
+      if (fail(await db.from('lessons').update({ course: v.name }).eq('course', c.name))) return;
+      location.hash = 'c=' + encodeURIComponent(v.name);
+    }
+    return true;
+  });
+}
+function lessonForm(l, course) {
+  const opts = courses.map(c => `<option ${c.name === (l?.course || course) ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  open_(l ? 'Sửa bài học' : 'Thêm bài học', `<label>Khoá học<select name="course">${opts}</select></label>` + inp('Tên bài học', 'title', 'text', l?.title, 1) + inp('Ngày học', 'day', 'date', l?.day, 1) + inp('Link YouTube (nên dùng) hoặc Drive', 'video', 'url', l?.video, 1) + `<textarea name="notes" rows="4" placeholder="Ghi chú, bài tập">${esc(l?.notes)}</textarea>`, async f => {
+    const v = Object.fromEntries(f);
+    return !fail(await (l ? db.from('lessons').update(v).eq('id', l.id) : db.from('lessons').insert(v)));
+  });
+}
+
+$('view').onclick = async e => {
+  const a = e.target.closest('[data-a]')?.dataset; if (!a) return;
+  const [, v] = route(), l = lessons.find(x => x.id == v), c = courses.find(x => x.name === v);
+  if (a.a === 'newLesson') lessonForm(null, c.name);
+  if (a.a === 'editCourse') courseForm(c);
+  if (a.a === 'edit') lessonForm(l);
+  if (a.a === 'done') {
+    const done_by = l.done_by.includes(me) ? l.done_by.filter(x => x !== me) : [...l.done_by, me];
+    if (!fail(await db.from('lessons').update({ done_by }).eq('id', l.id))) load();
   }
-  const r = rowOf(b);
-  if ('attach' in b.dataset) return b.nextElementSibling.click();
-  if ('play' in b.dataset) {
-    const src = embed(r.video);
-    if (!src) return window.open(r.video, '_blank', 'noopener');
-    b.parentElement.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  } else if ('edit' in b.dataset) {
-    tab = 'add'; editing = r.id; draw();
-    for (const k of ['course', 'title', 'day', 'video', 'notes']) $('add').elements[k].value = r[k];
-    mode(); scrollTo(0, 0);
-  } else if ('del' in b.dataset) {
-    if (!confirm(`Xoá bài "${r.title}" và tài liệu đính kèm?`)) return;
-    const { error } = await db.from('lessons').delete().eq('id', r.id);
-    if (error) return say('Chưa xoá được: ' + error.message);
-    if (r.files.length) {
-      const res = await db.storage.from('docs').remove(r.files.map(f => f.path));
-      say(res.error ? 'Đã xoá bài, nhưng còn sót tài liệu trong Supabase' : 'Đã xoá bài học');
-    } else say('Đã xoá bài học');
-    load();
-  } else if ('done' in b.dataset) {
-    update(r, { done_by: r.done_by.includes(me) ? r.done_by.filter(x => x !== me) : [...r.done_by, me] });
-  } else {
+  if (a.a === 'del' && confirm(`Xoá bài "${l.title}" và tài liệu đính kèm?`)) {
+    if (fail(await db.from('lessons').delete().eq('id', l.id))) return;
+    if (l.files.length) await db.storage.from('docs').remove(l.files.map(f => f.path));
+    location.hash = 'c=' + encodeURIComponent(l.course); load();
+  }
+  if (a.a === 'delCourse') {
+    if (inCourse(c.name).length) return say('Khoá còn bài học, hãy xoá bài trước.');
+    if (confirm(`Xoá khoá "${c.name}"?`) && !fail(await db.from('courses').delete().eq('name', c.name))) { location.hash = ''; load(); }
+  }
+  if (a.a === 'file') {
     const w = window.open();
-    const { data, error } = await db.storage.from('docs').createSignedUrl(r.files[b.dataset.file].path, 3600);
-    if (error) { w?.close(); return say(error.message); }
-    if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+    const r = await db.storage.from('docs').createSignedUrl(l.files[a.i].path, 3600);
+    if (fail(r)) return w?.close();
+    if (w) w.location = r.data.signedUrl; else location.href = r.data.signedUrl;
   }
 };
-$('list').onchange = async e => {
-  const r = rowOf(e.target), files = [...r.files];
-  say('Đang tải lên…');
+$('view').onchange = async e => {
+  if (e.target.id !== 'up') return;
+  const l = lessons.find(x => x.id == route()[1]), files = [...l.files];
+  say('Đang tải lên…', true);
   for (const f of e.target.files) {
-    const path = `${r.id}/${crypto.randomUUID()}.${f.name.split('.').pop().replace(/\W/g, '')}`;
-    const { error } = await db.storage.from('docs').upload(path, f);
-    if (error) return say('Tải lên lỗi: ' + error.message);
+    const path = `${l.id}/${crypto.randomUUID()}.${f.name.split('.').pop().replace(/\W/g, '')}`;
+    if (fail(await db.storage.from('docs').upload(path, f))) return;
     files.push({ name: f.name, path });
   }
-  update(r, { files });
+  if (!fail(await db.from('lessons').update({ files }).eq('id', l.id))) { say('Đã tải lên'); load(); }
 };
-
-const submit = (form, table, done) => $(form).onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await db.from(table).insert(Object.fromEntries(new FormData(e.target)));
-  if (error) return say('Chưa lưu được: ' + error.message);
-  const made = e.target.elements.name.value;
-  e.target.reset(); say(done); await load(); $('pick').value = made;
-};
-submit('addCourse', 'courses', 'Đã tạo khoá học');
-let editing = null;
-function mode() {
-  $('formTitle').textContent = editing ? 'Sửa bài học' : 'Thêm bài học';
-  $('save').textContent = editing ? 'Lưu thay đổi' : 'Đăng bài học';
-  $('cancel').hidden = !editing; $('newCourse').hidden = !!editing;
-}
-function stopEdit() {
-  if (!editing) return;
-  editing = null; $('add').reset(); mode();
-}
-$('cancel').onclick = () => { stopEdit(); tab = 'home'; draw(); };
-$('add').onsubmit = async e => {
-  e.preventDefault();
-  const v = Object.fromEntries(new FormData(e.target)), t = db.from('lessons');
-  const { error } = await (editing ? t.update(v).eq('id', editing) : t.insert(v));
-  if (error) return say('Chưa lưu được: ' + error.message);
-  say(editing ? 'Đã lưu thay đổi' : 'Đã đăng bài học');
-  if (editing) { stopEdit(); tab = 'home'; }
-  e.target.reset(); load();
-};
-$('ren').onclick = async () => {
-  const old = course, name = prompt('Tên mới của khoá học', old)?.trim();
-  if (!name || name === old) return;
-  if (courses.includes(name)) return say('Tên này đã có');
-  let res = await db.from('courses').insert({ name });
-  if (!res.error) res = await db.from('lessons').update({ course: name }).eq('course', old);
-  if (!res.error) res = await db.from('courses').delete().eq('name', old);
-  if (res.error) say('Chưa đổi được: ' + res.error.message);
-  else { course = name; say('Đã đổi tên'); }
-  load();
-};
-$('delCourse').onclick = async () => {
-  if (rows.some(r => r.course === course)) return say('Khoá còn bài học. Hãy xoá hoặc chuyển các bài trước.');
-  if (!confirm(`Xoá khoá "${course}"?`)) return;
-  const { error } = await db.from('courses').delete().eq('name', course);
-  if (error) return say('Chưa xoá được: ' + error.message);
-  course = ''; say('Đã xoá khoá học'); load();
-};
-const goAdd = () => { stopEdit(); tab = 'add'; draw(); scrollTo(0, 0); };
-$('plus').onclick = goAdd;
-$('profile').onclick = e => { if (e.target.closest('[data-go]')) goAdd(); };
+$('newCourse').onclick = () => courseForm();
 $('q').oninput = draw;
+onhashchange = () => { $('q').value = ''; draw(); scrollTo(0, 0); };
 $('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
 $('login').onsubmit = async e => {
   e.preventDefault();
-  const { error } = await db.auth.signInWithPassword({ email: $('email').value, password: $('pass').value });
-  if (error) return say('Không đăng nhập được. Kiểm tra email, mật khẩu và cấu hình.');
-  start();
+  if (!fail(await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target))))) { say(''); start(); }
 };
 async function start() {
   const { data } = await db.auth.getSession();
